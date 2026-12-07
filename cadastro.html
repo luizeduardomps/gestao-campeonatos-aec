@@ -3,311 +3,284 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cadastro | AEC Futebol 7</title>
-
+    <title>Registrar Súmula | AEC Futebol 7</title>
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Roboto:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
   </head>
-  <body>
-    <nav class="navbar navbar-expand-lg glass-nav sticky-top py-3">
+  <body class="bg-light d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg navbar-dark aec-navbar shadow-sm">
       <div class="container">
-        <a class="navbar-brand text-white" href="index.html">
-          <strong class="fw-black">AEC</strong> FUTEBOL 7
+        <a class="navbar-brand" href="./index.html">
+          <strong class="fw-bold">AEC</strong>
+          <span class="fw-light">FUTEBOL 7</span>
         </a>
         <button
-          class="navbar-toggler border-0"
+          class="navbar-toggler"
           type="button"
           data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
+          data-bs-target="#menuPrincipal"
         >
-          <span class="navbar-toggler-icon" style="filter: invert(1)"></span>
+          <span class="navbar-toggler-icon"></span>
         </button>
-        <div
-          class="collapse navbar-collapse justify-content-end"
-          id="navbarNav"
-        >
-          <ul class="navbar-nav gap-3">
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto gap-lg-3">
             <li class="nav-item">
-              <a class="nav-link text-white fw-bold" href="index.html">HOME</a>
+              <a class="nav-link" href="./index.html">Home</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link text-white fw-bold active" href="cadastro.html"
-                >CADASTRO</a
+              <a class="nav-link active" href="./cadastro.html"
+                >Registrar Súmula</a
               >
             </li>
             <li class="nav-item">
-              <a class="nav-link text-white fw-bold" href="regulamento.html"
-                >REGULAMENTO</a
-              >
+              <a class="nav-link" href="./regulamento.html">Regulamento</a>
             </li>
           </ul>
         </div>
       </div>
     </nav>
 
-    <header
-      class="hero-section text-white py-4"
-      style="
-        min-height: auto;
-        border-radius: 0 0 1rem 1rem;
-        margin-bottom: 2rem;
-      "
-    >
-      <div class="container text-center">
-        <h1 class="hero-title" style="font-size: clamp(2rem, 3vw, 3rem)">
-          Gestão do Campeonato
-        </h1>
-        <p class="lead opacity-75">
-          Inscrição oficial de atletas e agremiações AEC
+    <header class="aec-hero py-4 text-center">
+      <div class="container">
+        <h1 class="h2 fw-bold mb-1">Registro de Súmula</h1>
+        <p class="mb-0 opacity-75">
+          Painel do Mesário — 1º Campeonato de Futebol 7 da AEC
         </p>
       </div>
     </header>
 
-    <main class="container my-5" style="max-width: 800px">
-      <div class="aec-card">
-        <ul class="nav nav-tabs mb-4" id="cadastroTab" role="tablist">
-          <li class="nav-item" role="presentation">
-            <button
-              class="nav-link active font-heading fw-bold"
-              id="jogador-tab"
-              data-bs-toggle="tab"
-              data-bs-target="#jogador"
-              type="button"
-              role="tab"
-              style="color: var(--aec-primary)"
-            >
-              NOVO JOGADOR
-            </button>
-          </li>
-        </ul>
+    <main class="container my-5 flex-grow-1" style="max-width: 760px">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <p class="text-muted mb-4">
+            Os dados digitados são salvos automaticamente como rascunho no
+            navegador.
+          </p>
 
-        <div class="tab-content" id="cadastroTabContent">
-          <div class="tab-pane fade show active" id="jogador" role="tabpanel">
-            <form
-              id="formCadastro"
-              class="p-4 bg-white rounded shadow-sm border"
-              novalidate
-            >
-              <h4 class="aec-text-primary mb-4">Dados do Atleta</h4>
+          <div id="aviso-rascunho" class="alert alert-info d-none" role="alert">
+            Rascunho anterior restaurado do armazenamento local (Web Storage).
+          </div>
+          <div id="alerta-formulario" class="alert d-none" role="alert"></div>
 
-              <div class="row g-3">
-                <div class="col-md-12">
-                  <label for="nome" class="form-label fw-bold small"
-                    >Nome Completo *</label
-                  >
-                  <input
-                    type="text"
-                    class="form-control"
-                    id="nome"
-                    required
-                    minlength="3"
-                    placeholder="Digite seu nome completo"
-                  />
-                  <div class="invalid-feedback">
-                    Por favor, insira um nome válido.
-                  </div>
-                </div>
-
-                <div class="col-md-6">
-                  <label for="email" class="form-label fw-bold small"
-                    >E-mail *</label
-                  >
-                  <input
-                    type="email"
-                    class="form-control"
-                    id="email"
-                    required
-                    placeholder="atleta@email.com"
-                  />
-                  <div class="invalid-feedback">Insira um e-mail válido.</div>
-                </div>
-
-                <div class="col-md-6">
-                  <label for="telefone" class="form-label fw-bold small"
-                    >Telefone/WhatsApp *</label
-                  >
-                  <input
-                    type="text"
-                    class="form-control"
-                    id="telefone"
-                    required
-                    placeholder="(00) 00000-0000"
-                  />
-                </div>
-
-                <div class="col-md-6">
-                  <label for="cpf" class="form-label fw-bold small"
-                    >CPF *</label
-                  >
-                  <input
-                    type="text"
-                    class="form-control"
-                    id="cpf"
-                    required
-                    placeholder="000.000.000-00"
-                  />
-                </div>
-
-                <div class="col-md-6">
-                  <label for="posicao" class="form-label fw-bold small"
-                    >Posição Principal *</label
-                  >
-                  <select class="form-select" id="posicao" required>
-                    <option value="" selected disabled>
-                      Escolha sua posição...
-                    </option>
-                    <option value="goleiro">Goleiro</option>
-                    <option value="zagueiro">Zagueiro</option>
-                    <option value="meio-campo">Meio-Campo</option>
-                    <option value="atacante">Atacante</option>
-                  </select>
-                </div>
-              </div>
-
-              <hr class="my-4" />
-              <h4 class="aec-text-primary mb-4">
-                Endereço (Integração ViaCEP)
-              </h4>
-
-              <div class="row g-3">
-                <div class="col-md-4">
-                  <label for="cep" class="form-label fw-bold small"
-                    >CEP *</label
-                  >
-                  <input
-                    type="text"
-                    class="form-control"
-                    id="cep"
-                    required
-                    placeholder="00000-000"
-                  />
-                </div>
-
-                <div class="col-md-8">
-                  <label for="logradouro" class="form-label fw-bold small"
-                    >Rua / Logradouro</label
-                  >
-                  <input
-                    type="text"
-                    class="form-control bg-light"
-                    id="logradouro"
-                    readonly
-                  />
-                </div>
-
-                <div class="col-md-6">
-                  <label for="bairro" class="form-label fw-bold small"
-                    >Bairro</label
-                  >
-                  <input
-                    type="text"
-                    class="form-control bg-light"
-                    id="bairro"
-                    readonly
-                  />
-                </div>
-
-                <div class="col-md-6">
-                  <label for="cidade" class="form-label fw-bold small"
-                    >Cidade</label
-                  >
-                  <input
-                    type="text"
-                    class="form-control bg-light"
-                    id="cidade"
-                    readonly
-                  />
-                </div>
-              </div>
-
-              <hr class="my-4" />
-
-              <div class="mb-3">
-                <label class="form-label fw-bold small d-block"
-                  >Categoria Desejada *</label
+          <form id="form-sumula" novalidate>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="timeMandante" class="form-label fw-semibold"
+                  >Time Mandante *</label
                 >
-                <div class="form-check form-check-inline">
-                  <input
-                    class="form-check-input"
-                    type="radio"
-                    name="categoria"
-                    id="catLivre"
-                    value="livre"
-                    required
-                  />
-                  <label class="form-check-label" for="catLivre"
-                    >Série Livre</label
-                  >
-                </div>
-                <div class="form-check form-check-inline">
-                  <input
-                    class="form-check-input"
-                    type="radio"
-                    name="categoria"
-                    id="catMaster"
-                    value="master"
-                  />
-                  <label class="form-check-label" for="catMaster"
-                    >Série Master (35+)</label
-                  >
+                <select id="timeMandante" class="form-select" required>
+                  <option value="">Selecione o mandante...</option>
+                </select>
+                <div class="invalid-feedback">Selecione o time mandante.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="timeVisitante" class="form-label fw-semibold"
+                  >Time Visitante *</label
+                >
+                <select id="timeVisitante" class="form-select" required>
+                  <option value="">Selecione o visitante...</option>
+                </select>
+                <div class="invalid-feedback">
+                  Selecione um time visitante diferente do mandante.
                 </div>
               </div>
+            </div>
 
-              <div class="mb-4">
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="golsMandante" class="form-label fw-semibold"
+                  >Gols do Mandante *</label
+                >
+                <input
+                  type="number"
+                  id="golsMandante"
+                  class="form-control"
+                  min="0"
+                  max="50"
+                  required
+                />
+                <div class="invalid-feedback">
+                  Informe um número de gols entre 0 e 50.
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label for="golsVisitante" class="form-label fw-semibold"
+                  >Gols do Visitante *</label
+                >
+                <input
+                  type="number"
+                  id="golsVisitante"
+                  class="form-control"
+                  min="0"
+                  max="50"
+                  required
+                />
+                <div class="invalid-feedback">
+                  Informe um número de gols entre 0 e 50.
+                </div>
+              </div>
+            </div>
+
+            <fieldset class="mb-3">
+              <legend class="col-form-label fw-semibold pt-0">
+                Status da Partida *
+              </legend>
+              <div class="d-flex flex-wrap gap-3">
                 <div class="form-check">
                   <input
                     class="form-check-input"
-                    type="checkbox"
-                    id="aceiteTermos"
+                    type="radio"
+                    name="status"
+                    id="statusNormal"
+                    value="Tempo Normal"
+                    checked
                     required
                   />
-                  <label
-                    class="form-check-label text-muted small"
-                    for="aceiteTermos"
+                  <label class="form-check-label" for="statusNormal"
+                    >Tempo Normal</label
                   >
-                    Confirmo que li e aceito o
-                    <a
-                      href="regulamento.html"
-                      class="aec-text-primary text-decoration-none fw-bold"
-                      >Regulamento do Campeonato</a
-                    >.
-                  </label>
+                </div>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="status"
+                    id="statusPenaltis"
+                    value="Pênaltis"
+                  />
+                  <label class="form-check-label" for="statusPenaltis"
+                    >Decidida nos Pênaltis</label
+                  >
+                </div>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="status"
+                    id="statusWO"
+                    value="W.O."
+                  />
+                  <label class="form-check-label" for="statusWO"
+                    >Vitória por W.O.</label
+                  >
                 </div>
               </div>
+            </fieldset>
 
-              <button type="submit" class="btn btn-aec-yellow w-100 py-3 fs-5">
-                FINALIZAR CADASTRO
-              </button>
-            </form>
-          </div>
+            <div class="mb-3">
+              <label for="telefone" class="form-label fw-semibold"
+                >Celular do Árbitro Principal *</label
+              >
+              <input
+                type="tel"
+                id="telefone"
+                class="form-control"
+                placeholder="(42) 99999-9999"
+                required
+              />
+              <div class="invalid-feedback">
+                Digite o celular completo no formato (XX) XXXXX-XXXX.
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-4">
+                <label for="cep" class="form-label fw-semibold"
+                  >CEP do Local *</label
+                >
+                <input
+                  type="text"
+                  id="cep"
+                  class="form-control"
+                  placeholder="85140-000"
+                  minlength="9"
+                  required
+                />
+                <div id="erro-cep" class="text-danger small mt-1 d-none"></div>
+                <div class="invalid-feedback">Informe o CEP do campo.</div>
+              </div>
+              <div class="col-md-8">
+                <label for="logradouro" class="form-label fw-semibold"
+                  >Rua / Campo</label
+                >
+                <input
+                  type="text"
+                  id="logradouro"
+                  class="form-control"
+                  placeholder="Preenchido pelo ViaCEP ou manual"
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="bairro" class="form-label fw-semibold"
+                  >Bairro</label
+                >
+                <input type="text" id="bairro" class="form-control" />
+              </div>
+              <div class="col-md-6">
+                <label for="cidade" class="form-label fw-semibold"
+                  >Cidade *</label
+                >
+                <input type="text" id="cidade" class="form-control" required />
+                <div class="invalid-feedback">Informe a cidade da partida.</div>
+              </div>
+            </div>
+
+            <div class="form-check mb-4">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="confirmacaoSumula"
+                required
+              />
+              <label class="form-check-label" for="confirmacaoSumula">
+                Confirmo que o placar e os dados de arbitragem estão corretos
+                para publicação oficial. *
+              </label>
+              <div class="invalid-feedback">
+                Você precisa confirmar a súmula antes de enviar.
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-aec-gold px-4">
+              Salvar Súmula
+            </button>
+            <a href="./index.html" class="btn btn-outline-secondary ms-2"
+              >Voltar à Tabela</a
+            >
+          </form>
         </div>
       </div>
     </main>
 
-    <footer class="aec-footer py-4 mt-5 text-center text-white">
-      <div class="container">
-        <small
-          >&copy; 2026 Associação Esportiva de Candói. Todos os direitos
-          reservados.</small
-        >
+    <footer class="aec-footer py-4 mt-5">
+      <div
+        class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3"
+      >
+        <div class="text-center text-md-start">
+          <strong class="text-white">AEC Futebol 7</strong>
+          <p class="small mb-0 opacity-75">
+            Associação Esportiva de Candói • 1º Campeonato de Futebol 7
+            (Temporada 2026)
+          </p>
+        </div>
+        <ul class="nav small gap-3">
+          <li class="nav-item"><a href="./index.html">Classificação</a></li>
+          <li class="nav-item"><a href="./cadastro.html">Súmulas</a></li>
+          <li class="nav-item"><a href="./regulamento.html">Regulamento</a></li>
+        </ul>
       </div>
     </footer>
 
-    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- jQuery e jQuery Mask Plugin -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
-
-    <!-- Script Principal -->
-    <script src="assets/js/main.js"></script>
+    <script type="module" src="./app/pages/cadastro.js"></script>
   </body>
 </html>

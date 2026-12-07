@@ -13,40 +13,37 @@
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
   </head>
-  <body>
-    <nav class="navbar navbar-expand-lg glass-nav sticky-top py-3">
+  <body class="bg-light d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg navbar-dark aec-navbar shadow-sm">
       <div class="container">
-        <a class="navbar-brand text-white" href="index.html">
-          <strong class="fw-black">AEC</strong> FUTEBOL 7
+        <a class="navbar-brand" href="./index.html">
+          <strong class="fw-bold">AEC</strong>
+          <span class="fw-light">FUTEBOL 7</span>
         </a>
         <button
-          class="navbar-toggler border-0"
+          class="navbar-toggler"
           type="button"
           data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
+          data-bs-target="#menuPrincipal"
+          aria-controls="menuPrincipal"
+          aria-expanded="false"
+          aria-label="Abrir navegação"
         >
-          <span class="navbar-toggler-icon" style="filter: invert(1)"></span>
+          <span class="navbar-toggler-icon"></span>
         </button>
-        <div
-          class="collapse navbar-collapse justify-content-end"
-          id="navbarNav"
-        >
-          <ul class="navbar-nav gap-3">
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto gap-lg-3">
             <li class="nav-item">
-              <a class="nav-link text-white fw-bold" href="index.html">HOME</a>
+              <a class="nav-link" href="./index.html">Home</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link text-white fw-bold" href="cadastro.html"
-                >CADASTRO</a
-              >
+              <a class="nav-link" href="./cadastro.html">Registrar Súmula</a>
             </li>
             <li class="nav-item">
-              <a
-                class="nav-link text-white fw-bold active"
-                href="regulamento.html"
-                >REGULAMENTO</a
+              <a class="nav-link active" href="./regulamento.html"
+                >Regulamento</a
               >
             </li>
           </ul>
@@ -54,21 +51,16 @@
       </div>
     </nav>
 
-    <header
-      class="hero-section text-white py-4"
-      style="border-radius: 0 0 1rem 1rem; margin-bottom: 3rem"
-    >
-      <div class="container text-center">
-        <h1 class="hero-title" style="font-size: clamp(2rem, 3vw, 3rem)">
-          Código de Conduta
-        </h1>
-        <p class="lead opacity-75">
+    <header class="aec-hero py-4 text-center">
+      <div class="container">
+        <h1 class="h2 fw-bold mb-1">Código de Conduta</h1>
+        <p class="mb-0 opacity-75">
           Regulamento oficial do 1º Campeonato de Futebol 7
         </p>
       </div>
     </header>
 
-    <main class="container my-5">
+    <main class="container my-5 flex-grow-1">
       <div class="regulamento-grid">
         <aside class="sidebar-mascote">
           <div class="mascote-container-circular mb-3">
@@ -140,7 +132,7 @@
             </div>
             <p class="text-muted leading-relaxed">
               As partidas terão a duração de 50 minutos, divididos em dois
-              tempos de 25 minutes cada, com um intervalo de 5 minutos entre
+              tempos de 25 minutos cada, com um intervalo de 5 minutos entre
               eles.
             </p>
             <div class="row g-3 mt-2">
@@ -203,12 +195,22 @@
       </div>
     </main>
 
-    <footer class="aec-footer py-4 mt-5 text-center text-white">
-      <div class="container">
-        <small
-          >&copy; 2026 Associação Esportiva de Candói. Todos os direitos
-          reservados.</small
-        >
+    <footer class="aec-footer py-4 mt-5">
+      <div
+        class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3"
+      >
+        <div class="text-center text-md-start">
+          <strong class="text-white">AEC Futebol 7</strong>
+          <p class="small mb-0 opacity-75">
+            Associação Esportiva de Candói • 1º Campeonato de Futebol 7
+            (Temporada 2026)
+          </p>
+        </div>
+        <ul class="nav small gap-3">
+          <li class="nav-item"><a href="./index.html">Classificação</a></li>
+          <li class="nav-item"><a href="./cadastro.html">Súmulas</a></li>
+          <li class="nav-item"><a href="./regulamento.html">Regulamento</a></li>
+        </ul>
       </div>
     </footer>
 

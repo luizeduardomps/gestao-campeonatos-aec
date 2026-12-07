@@ -15,6 +15,72 @@ h6,
   font-weight: 700;
 }
 
+/* ===== PADRÃO VISUAL UNIFICADO (HEADER, HERO E FOOTER) ===== */
+:root {
+  --aec-navy-dark: #062147;
+  --aec-navy: #0b2f61;
+  --aec-navbar: #1f3c66;
+  --aec-gold: #f4b400;
+}
+
+.aec-navbar {
+  background-color: var(--aec-navbar);
+}
+
+.aec-navbar .navbar-brand {
+  letter-spacing: 0.5px;
+}
+
+.aec-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+.aec-navbar .nav-link:hover,
+.aec-navbar .nav-link.active {
+  color: var(--aec-gold);
+}
+
+.aec-hero {
+  background: linear-gradient(
+    135deg,
+    var(--aec-navy-dark) 0%,
+    var(--aec-navy) 100%
+  );
+  color: #ffffff;
+  border-bottom-left-radius: 1.25rem;
+  border-bottom-right-radius: 1.25rem;
+}
+
+.btn-aec-gold {
+  background-color: var(--aec-gold);
+  color: var(--aec-navy-dark);
+  border: none;
+  font-weight: 700;
+}
+
+.btn-aec-gold:hover {
+  background-color: #d9a000;
+  color: var(--aec-navy-dark);
+}
+
+.aec-footer {
+  background-color: var(--aec-navy-dark);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.aec-footer a {
+  color: var(--aec-gold);
+  text-decoration: none;
+}
+
+.aec-footer a:hover {
+  text-decoration: underline;
+}
+
 .aec-text-primary {
   color: #002046 !important;
 }
@@ -55,10 +121,6 @@ h6,
 
 .aec-card-header {
   background-color: #f3f4f5;
-}
-
-.aec-footer {
-  background-color: #33628b;
 }
 
 .btn-aec-yellow {

@@ -1,25 +1,72 @@
 {
-  "classificacao": [
+  "times": [
     {
       "id": "1",
-      "posicao": "1º",
-      "sigla": "AEC",
       "nome": "AEC Master",
-      "pontos": 25,
+      "sigla": "AEC",
+      "pontos": 12,
       "vitorias": 4,
       "gols": 18,
       "classeBadge": "team-badge-aec"
     },
     {
       "id": "2",
-      "posicao": "2º",
-      "sigla": "TJR",
       "nome": "Tijuca Rovers",
+      "sigla": "TJR",
       "pontos": 10,
       "vitorias": 3,
       "gols": 14,
       "classeBadge": "team-badge-tjr"
+    },
+    {
+      "id": "3",
+      "nome": "Candói FC",
+      "sigla": "CFC",
+      "pontos": 9,
+      "vitorias": 3,
+      "gols": 11,
+      "classeBadge": "team-badge-aec"
+    },
+    {
+      "id": "4",
+      "nome": "Atlético Serra",
+      "sigla": "ATS",
+      "pontos": 7,
+      "vitorias": 2,
+      "gols": 9,
+      "classeBadge": "team-badge-tjr"
+    },
+    {
+      "id": "5",
+      "nome": "União Esporte",
+      "sigla": "UNE",
+      "pontos": 6,
+      "vitorias": 2,
+      "gols": 8,
+      "classeBadge": "team-badge-aec"
+    },
+    {
+      "id": "6",
+      "nome": "Real Campina",
+      "sigla": "RCP",
+      "pontos": 4,
+      "vitorias": 1,
+      "gols": 6,
+      "classeBadge": "team-badge-tjr"
     }
   ],
-  "atletas": []
+  "partidas": [
+    {
+      "id": "1",
+      "timeMandante": "AEC Master",
+      "timeVisitante": "Tijuca Rovers",
+      "golsMandante": 3,
+      "golsVisitante": 1,
+      "status": "Tempo Normal",
+      "telefoneArbitro": "(42) 98888-7777",
+      "cep": "85140-000",
+      "cidade": "Candói",
+      "confirmacaoSumula": true
+    }
+  ]
 }
