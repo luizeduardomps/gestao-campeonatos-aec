@@ -1,6 +1,6 @@
 # Sistema de Gestão - 1º Campeonato de Futebol 7 (AEC)
 
-Este projeto tem como objetivo implementar uma aplicação web responsiva para gerenciar e divulgar o 1º Campeonato de Futebol 7 da AEC. O sistema permite o cadastro de times e jogadores, além de exibir a tabela de classificação e próximos jogos. O frontend consome uma API local (JSON Server) para dados do torneio e uma API pública para a previsão do tempo nos dias de jogo.
+Este projeto tem como objetivo implementar uma aplicação web responsiva para gerenciar e divulgar o 1º Campeonato de Futebol 7 da AEC (Associação Esportiva de Candói). O sistema permite o registro de súmulas de partidas pelo painel do mesário, além de exibir a tabela de classificação, as últimas súmulas registradas e o regulamento oficial. O frontend consome uma API local (JSON Server) para persistência e listagem dos dados do torneio e APIs públicas reais para a previsão do tempo na sede esportiva e preenchimento automático de endereço por CEP.
 
 **Autor:** Luiz Eduardo Menegazzo Pereira da Silva
 
@@ -11,7 +11,7 @@ Este projeto tem como objetivo implementar uma aplicação web responsiva para g
 Para entender as regras de negócio, o escopo e a arquitetura técnica da aplicação, consulte os documentos abaixo:
 
 - [Product Requirements Document (PRD)](./docs/prd.md) - Visão geral, atores e histórias de usuário.
-- [Especificação Técnica (Tech Spec)](./docs/spec.md) - Diagrama de banco de dados (DER), dicionário de dados e rotas da API.
+- [Especificação Técnica (Tech Spec)](./docs/spec.md) - Diagrama de banco de dados (DER), dicionário de dados, versões das tecnologias e rotas da API.
 
 ## 🎨 Design
 
@@ -21,14 +21,17 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 
 ## 🌐 Site em Produção - GitHub Pages
 
-- [Link do GitHub Pages - a ser preenchido ao final do semestre]
+- [Acessar aplicação no GitHub Pages](https://luizeduardomps.github.io/gestao-campeonatos-aec/)
+
+> **Nota sobre o JSON Server:** o GitHub Pages serve apenas arquivos estáticos. Para listar os times/súmulas e registrar novas partidas, mantenha o JSON Server rodando localmente em `http://localhost:3000`. Caso o servidor local esteja desligado, a aplicação exibe avisos claros de indisponibilidade na tela.
 
 ## 💻 Tecnologias e Dependências
 
-- **Framework CSS (Bootstrap 5):** Escolhido por possuir um sistema de grid robusto para a tabela de classificação e componentes interativos nativos, dispensando bibliotecas pesadas.
-- **API Pública (Open-Meteo API):** Fornece a previsão do tempo para a Sede Esportiva sem a necessidade de chaves de autenticação (API Keys).
-- **jQuery & jQuery Mask Plugin:** Utilizados para animações, manipulação do DOM e formatação de inputs no formulário.
-- **JSON Server:** Utilizado para simular uma API REST de backend no ambiente de desenvolvimento.
+- **Framework CSS (Bootstrap 5.3.3 via CDN):** Escolhido pelo sistema de grid responsivo *mobile-first* (ideal para a tabela de classificação), componentes prontos (cards, formulários, navbar) e independência de jQuery para interações nativas.
+- **API Pública de Clima (Open-Meteo API):** Fornece as condições climáticas em tempo real da Sede Esportiva em Candói-PR sem exigir chaves de autenticação (API Keys).
+- **API Pública de Endereçamento (ViaCEP API):** Automatiza o preenchimento de rua, bairro e cidade no registro de súmulas a partir do CEP informado, mantendo os campos editáveis em caso de falha.
+- **jQuery (v3.7.1) & jQuery Mask Plugin (v1.14.16) via CDN:** Utilizados para manipulação dinâmica do DOM, animações (`fadeIn`), tratamento de eventos e máscaras de entrada para celular e CEP.
+- **JSON Server (v0.17.4):** Utilizado para simular uma API REST de backend no ambiente de desenvolvimento (`GET` e `POST` em `/times` e `/partidas`).
 
 ---
 
@@ -52,7 +55,7 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 - [x] **ID 11** - Implementa validação HTML nativa com mensagens de erro/sucesso.
 - [x] **ID 12** - Aplica expressões regulares (REGEX) para validações customizadas.
 - [x] **ID 13** - Utiliza elementos de seleção em formulários (checkbox, radio, select).
-- [ ] **ID 14** - Implementa leitura e escrita no Web Storage para persistir dados localmente. _(Pendente para a fase de JS)_
+- [x] **ID 14** - Implementa leitura e escrita no Web Storage para persistir dados localmente.
 
 ### RA3 - Aplicar ferramentas para otimização do desenvolvimento
 
@@ -64,25 +67,44 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 
 ### RA4 - Aplicar bibliotecas JavaScript para interatividade
 
-- [ ] **ID 20** - Utiliza jQuery para manipulação do DOM e interatividade. _(Pendente para a fase de JS)_
-- [ ] **ID 21** - Integra e configura um plugin jQuery (jQuery Mask Plugin). _(Pendente para a fase de JS)_
+- [x] **ID 20** - Utiliza jQuery para manipulação do DOM e interatividade.
+- [x] **ID 21** - Integra e configura um plugin jQuery (jQuery Mask Plugin).
 
 ### RA5 - Efetuar requisições assíncronas (APIs)
 
-- [ ] **ID 22** - Realiza requisições assíncronas para uma API fake (JSON Server) para persistir dados. _(Pendente para a fase de JS)_
-- [ ] **ID 23** - Realiza requisições assíncronas para uma API fake para exibir dados. _(Pendente para a fase de JS)_
-- [ ] **ID 24** - Realiza requisições assíncronas para APIs públicas reais (ex: Open-Meteo). _(Pendente para a fase de JS)_
+- [x] **ID 22** - Realiza requisições assíncronas para uma API fake (JSON Server) para persistir dados.
+- [x] **ID 23** - Realiza requisições assíncronas para uma API fake para exibir dados.
+- [x] **ID 24** - Realiza requisições assíncronas para APIs públicas reais (ex: Open-Meteo).
 
 ---
 
 ## 🚀 Manual de Execução
 
-1. Clonar o repositório com `git clone https://github.com/luizeduardomps/gestao-campeonatos-aec.git`
-2. Abrir o projeto no editor Visual Studio Code (VS Code).
-3. Abrir um terminal pelo VS Code apontando para o diretório raiz do projeto.
-4. Instalar as dependências contidas no `package.json` com o comando: `npm i`
-5. (Opcional) Instalar o JSON Server globalmente. Comando: `npm i -g json-server`
-6. Executar a API Fake (JSON Server) via execução explícita: `json-server --watch db.json --routes routes.json` (O serviço rodará em `localhost:3000`).
-7. Executar o projeto frontend abrindo o arquivo `index.html` no seu navegador ou utilizando a extensão Live Server.---
+### Pré-requisitos
+- [Node.js](https://nodejs.org/) (v18 ou superior)
+- [Visual Studio Code](https://code.visualstudio.com/) com a extensão **Live Server**
 
-## Telas da Aplicação
+### Passo a passo
+1. Clonar o repositório:
+   ```bash
+   git clone [https://github.com/luizeduardomps/gestao-campeonatos-aec.git](https://github.com/luizeduardomps/gestao-campeonatos-aec.git)
+   cd gestao-campeonatos-aec
+   ```
+2. Instalar as dependências contidas no `package.json`:
+   ```bash
+   npm install
+   ```
+3. Iniciar a API Fake (JSON Server) na porta `3000`:
+   ```bash
+   npm run backend
+   ```
+   *(Os endpoints ficarão disponíveis em `http://localhost:3000/times` e `http://localhost:3000/partidas`.)*
+4. Em um segundo terminal (ou direto no VS Code), abrir o arquivo `index.html` utilizando a extensão **Live Server** (botão *Go Live*).
+
+---
+
+## 📸 Telas da Aplicação
+
+| Home (Classificação e Clima) | Registro de Súmula | Regulamento |
+| :---: | :---: | :---: |
+| ![Home](https://github.com/user-attachments/assets/f5a866c9-3b4e-4528-a117-9e89b0605ced) | ![Registro de Súmula](https://github.com/user-attachments/assets/202c340c-2549-4ad3-9fb0-2721544b8e08) | ![Regulamento](https://github.com/user-attachments/assets/88d40850-06b1-4f9a-a272-f21d069fe0cd) |
